@@ -1,0 +1,52 @@
+name: Generate product previews and listings
+
+# When a product folder changes, regenerate its preview image and marketplace listings
+# and commit them back. Skips when only generated files changed.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "products/**"
+      - "!products/**/preview.png"
+      - "!products/**/listing-*"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Regenerate every product (true/false)"
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: products
+  cancel-in-progress: true
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install LibreOffice and Python libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libreoffice-calc libreoffice-writer fonts-dejavu >/dev/null
+          pip install -q openpyxl pymupdf
+      - name: Previews and listings
+        run: |
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then npx tsx scripts/previews.ts --force; else npx tsx scripts/previews.ts; fi
+          npx tsx scripts/listings.ts
+      - name: Commit and push
+        run: |
+          git config user.name "products-bot"
+          git config user.email "products-bot@users.noreply.github.com"
+          git add products/
+          git commit -m "Products: regenerate previews and listings [skip ci]" || { echo "Nothing to commit"; exit 0; }
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}

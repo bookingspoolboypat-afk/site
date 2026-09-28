@@ -1,0 +1,52 @@
+name: Write blog post
+
+# Twice a week: Monday and Thursday at 13:00 UTC (morning in the US).
+# Each run writes one post with the Claude API and commits it; Vercel deploys the push.
+on:
+  schedule:
+    - cron: "0 13 * * 1,4"
+  workflow_dispatch:
+    inputs:
+      keyword:
+        description: "Optional keyword to write about instead of the next one in content/keywords.json"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog
+  cancel-in-progress: false
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Write the post
+        id: post
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          NEXT_PUBLIC_SITE_NAME: ${{ vars.NEXT_PUBLIC_SITE_NAME }}
+        run: |
+          if [ -n "${{ github.event.inputs.keyword }}" ]; then
+            npx tsx scripts/write-post.ts --keyword "${{ github.event.inputs.keyword }}"
+          else
+            npx tsx scripts/write-post.ts
+          fi
+      - name: Commit and push
+        run: |
+          git config user.name "blog-bot"
+          git config user.email "blog-bot@users.noreply.github.com"
+          git add content/
+          git commit -m "Blog: ${{ steps.post.outputs.title }}" || { echo "Nothing to commit"; exit 0; }
+          git pull --rebase origin ${{ github.event.repository.default_branch }}
+          git push origin HEAD:${{ github.event.repository.default_branch }}
