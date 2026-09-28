@@ -33,7 +33,7 @@ faq:
   - q: Which states does it cover?
     a: It avoids state-specific statutes on purpose so it works anywhere as a starting point. The How-to guide tells you exactly what varies by state.
 keywords: [pool service agreement, pool cleaning contract, lawn care contract template, house cleaning service agreement, pest control service agreement, pressure washing contract, service agreement template, recurring service contract, cancellation form, customer intake form, autopay authorization]
-order: 5
+order: 3
 active: true
 ---
 Most service businesses run for years on a handshake, and it works right up until the first argument: the customer who says chemicals were "supposed to be included," the pool that went green while the pump was off, the lawn customer who never mentioned the invisible fence, the cleaning client who wants a refund three weeks later. These agreements settle those questions before they come up, in language a customer will actually read.

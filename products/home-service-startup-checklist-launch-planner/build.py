@@ -42,14 +42,13 @@ TOOLS = {
     "Pest control": ("$1,500–$4,000 plus vehicle and licensing", [["Backpack sprayer and a B&G 1-gallon sprayer", "$350–$700"], ["Hand duster, bulb duster, granular spreader", "$100–$300"], ["Bait stations (rodent, ant) and starter baits", "$150–$400"], ["Starting chemical stock (general pest, termiticide if licensed)", "$400–$900"], ["PPE: respirator, gloves, goggles, coveralls", "$100–$250"], ["Flashlight, inspection mirror, moisture meter", "$80–$250"], ["Licensing, exams, study materials", "$300–$1,000"], ["Vehicle chemical lockbox and secondary containment", "$150–$400"]]),
 }
 SOFTWARE = [
-    ["Scheduling, CRM and invoicing (field-service app)", "Customers, route, recurring jobs, invoices and payments in one place. Start on the lowest tier.", "$0–$60 / month"],
+    ["Scheduling, CRM and invoicing (field-service app)", "Customers, route order, recurring jobs, invoices and payments in one place. Start on the lowest tier.", "$0–$60 / month"],
     ["Card and ACH payments", "Built into the field-service app or a processor. Autopay for recurring service from day one.", "2.6–3.5% per card charge"],
     ["Bookkeeping", "Bank feed, categories, owner pay, quarterly tax estimates. A spreadsheet is fine for 90 days.", "$0–$40 / month"],
     ["Business phone with texting", "A number for the trucks and customers that isn't your cell.", "$10–$30 / month"],
     ["Google Business Profile", "Your most important listing, free: photos, service area, hours, reviews.", "Free"],
     ["Website and domain email", "One page: services, area, reviews, quote form. Domain email looks like a real company.", "$10–$30 / month"],
     ["Review requests", "Usually built into the field-service app; otherwise a text with your link after visit 3.", "Included or $0–$20"],
-    ["Route planning", "Built into most field-service apps; otherwise a maps app with stops in order.", "Included"],
 ]
 FIRST10 = [
     ("Your warm list (days 1–7)", "Write down 25 people who own homes and know you: family, neighbors, coworkers, church, kids' teams. Text each one personally: \"I've started [BUSINESS NAME], doing [service] in [AREA]. If you or anyone you know needs it, I'd love the chance. Here's what I charge: [RATE].\" Expect 2–4 customers."),
@@ -141,10 +140,9 @@ def build_planner_pdf():
     s += [Paragraph("☐&nbsp;&nbsp;" + i, P_CK) for i in LEGAL]
     s += [PageBreak(),
           Paragraph("Licenses and certifications by industry", P_H1),
-          Paragraph("Rules vary by state and city. Use the right column to write down who you called and what they said.", P_SMALL),
           tbl(["Industry", "What is usually required", "Who to ask"], LICENSES, [1.1, 3.9, 1.5], wrap=True),
           Paragraph("Pricing setup", P_H1),
-          Paragraph("Set prices before you talk to the first customer, and set them from your costs, not from the cheapest competitor. The full formula and worked examples are in the free Pricing Cheat Sheet; here is the short version.", P_B9),
+          Paragraph("Set prices from your costs before you talk to the first customer. The full formula and worked examples are in the free Pricing Cheat Sheet; this is the short version.", P_B9),
           tbl(["Step", "How"], [
               ["1. Fully loaded labor per hour", "Wage × 1.25 (taxes, workers comp, downtime). If it's you, use what you'd pay a replacement, never $0."],
               ["2. Overhead per stop or job", "Monthly overhead (truck, insurance, software, phone, licenses) ÷ stops or jobs per month."],
@@ -154,7 +152,7 @@ def build_planner_pdf():
               ["6. Minimums", "A trip minimum for one-off work and a minimum monthly rate for recurring. Small jobs without a minimum lose money."],
           ], [1.9, 4.6], wrap=True),
           Paragraph("Your starting rate card", P_H2),
-          tbl(["Service", "Unit", "Your cost", "Target margin", "Price", "Minimum"], [["", "", "", "", "", ""] for _ in range(4)], [2.0, 0.9, 0.9, 0.9, 0.9, 0.9], pad=4),
+          tbl(["Service", "Unit", "Your cost", "Target margin", "Price", "Minimum"], [["", "", "", "", "", ""] for _ in range(3)], [2.0, 0.9, 0.9, 0.9, 0.9, 0.9], pad=4),
           Paragraph("Rules that save new operators: publish a starting-from price; charge a flat monthly rate for recurring work (a month has 4.33 weeks, not 4); quote add-ons from the first-visit report; review rates once a year on a fixed date written into the service agreement.", P_B9),
           PageBreak(),
           Paragraph("Tools and truck starter list", P_H1),
@@ -162,7 +160,7 @@ def build_planner_pdf():
     for ind, (total, rows) in TOOLS.items():
         s.append(KeepTogether([Paragraph(f"{ind} <font color='#6B7280'>(typical total: {total})</font>", P_H2), tbl(["Item", "Budget range"], rows, [5.1, 1.4])]))
     s += [Paragraph("Software stack (keep it small)", P_H1),
-          Paragraph("Generic categories, because the right app changes every year. Rule: one app for scheduling, invoicing and payments; one for books; one phone number. Add nothing else until 20 customers.", P_B9),
+          Paragraph("Generic categories, because the right app changes every year. One app for scheduling, invoicing and payments; one for books; one phone number. Nothing else until 20 customers.", P_B9),
           tbl(["Category", "What it does for you", "Starting cost"], SOFTWARE, [1.8, 3.5, 1.2], wrap=True),
           PageBreak(),
           Paragraph("Phase 2: The first ten customers", P_H1),

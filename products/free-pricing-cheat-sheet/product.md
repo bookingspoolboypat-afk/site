@@ -7,7 +7,7 @@ category: pricing
 formats: [PDF]
 industries: [pool, landscaping, cleaning, pressure-washing, pest-control]
 features:
-  - The formula: fully loaded labor, overhead per stop, materials and target margin, with a worked pool example and a worked pressure-washing example
+  - "The formula: fully loaded labor, overhead per stop, materials and target margin, with a worked pool example and a worked pressure-washing example"
   - Typical 2026 US price ranges for weekly pool service, mowing, house cleaning, driveway and house wash, and quarterly pest control, clearly marked as ballpark
   - The seven pricing mistakes new operators make and a quick rate-check worksheet you can fill in with a pen
 includes:

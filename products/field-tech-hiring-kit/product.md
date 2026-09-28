@@ -7,7 +7,7 @@ formats: [Word, PDF, Excel]
 industries: [pool, landscaping, cleaning, pressure-washing, pest-control]
 features:
   - Five honest job ads (pool tech, lawn crew lead, house cleaner, pressure washing tech, pest tech) with pay-range placeholders and text-to-apply
-  - 10-minute phone screen script with eight knock-out questions: license, insurable driving record, lifting, heat, start time, pay
+  - "10-minute phone screen script with eight knock-out questions: license, insurable driving record, lifting, heat, start time, pay"
   - Interview scorecard with 10 behavioral questions for solo field work, a 1–5 rubric and a weighted total out of 100
   - Ride-along evaluation to score a paid trial day, with trade-specific skill checks and red flags
   - Offer letter, 30-day onboarding plan with sign-off sheet, and a starter handbook a tech will actually read
@@ -34,7 +34,7 @@ faq:
   - q: Can I edit the documents?
     a: Yes. Everything is a .docx with highlighted [PLACEHOLDERS] for your pay, hours, policies and names, plus a PDF copy of each for printing.
 keywords: [hiring pool technicians, field tech job ad, lawn crew hiring, house cleaner job description, pest control technician hiring, phone screen questions, interview scorecard, ride along evaluation, offer letter template, onboarding plan, employee handbook template, applicant tracker spreadsheet]
-order: 6
+order: 9
 active: true
 ---
 The most expensive hire in a service business is the one who quits in week two, and most of them do because the job was oversold, nobody screened for the things that end employment (license, driving record, 6:30 AM), and training was "ride with Mike for a couple of days." This kit fixes all three in the order they actually happen.

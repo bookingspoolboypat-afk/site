@@ -26,8 +26,10 @@ faq:
   - q: Which letter do I send to which account?
     a: Healthy accounts get the annual adjustment. Flagged accounts with a long history get the legacy-rate letter; flagged accounts that are far off get the market-rate letter with the reduced-scope option, so they choose between paying more or getting less, and either answer fixes your margin.
 keywords: [price increase letter, rate increase letter template, pool service price increase, lawn care price increase letter, cleaning service rate increase, pest control price increase, rate review spreadsheet, customer profitability calculator, how to raise prices without losing customers]
-order: 5
+order: 10
 active: true
+previewSheet: Inputs
+
 ---
 Most home-service operators raise prices late, apologetically, and across the board, because they don't know which accounts are actually underwater. This kit fixes both halves: a calculator that shows you, account by account, where the margin isn't, and letters that say the new number plainly and keep the customer.
 

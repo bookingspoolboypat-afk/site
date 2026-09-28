@@ -32,7 +32,7 @@ faq:
   - q: How do I print the door hangers and review cards?
     a: Print at 100% on 65–100 lb cardstock and cut on the lines. The review cards match the standard 2 × 4 business-card layout; the door hangers are 3.5 × 7.5 in, three per landscape sheet, with a hole guide at the top.
 keywords: [customer onboarding, welcome letter, welcome packet, new customer checklist, door hanger template, review request card, referral program flyer, first visit report, autopay authorization form, property access form, pool service onboarding, lawn care welcome letter]
-order: 4
+order: 11
 active: true
 ---
 The first month decides whether a customer stays for years or quietly cancels. Most of what goes wrong (a locked gate on visit one, a surprise first invoice, "I didn't know you didn't do that") comes from the customer never being told how the service works. This kit is the set of documents a well-run route uses to make sure they are told, every time, without you writing another email from scratch.
