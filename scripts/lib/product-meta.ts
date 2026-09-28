@@ -13,9 +13,15 @@ export type Meta = {
 export function listProducts(): Meta[] {
   return fs.readdirSync(PRODUCTS)
     .filter((d) => !d.startsWith("_") && !d.startsWith(".") && fs.existsSync(path.join(PRODUCTS, d, "product.md")))
-    .map((slug) => {
+    .flatMap((slug) => {
       const dir = path.join(PRODUCTS, slug);
-      const { data, content } = matter(fs.readFileSync(path.join(dir, "product.md"), "utf8"));
+      let data: Record<string, unknown>, content: string;
+      try {
+        ({ data, content } = matter(fs.readFileSync(path.join(dir, "product.md"), "utf8")));
+      } catch (e) {
+        console.warn(`skipping products/${slug}: invalid product.md (${(e as Error).message.split("\n")[0]})`);
+        return [];
+      }
       return {
         slug, dir, name: data.name, tagline: data.tagline, price: Number(data.price ?? 0), category: data.category ?? "",
         formats: data.formats ?? [], industries: data.industries ?? [], features: data.features ?? [], includes: data.includes ?? [],
@@ -31,6 +37,12 @@ export function heroFile(m: Meta): string | null {
   if (!fs.existsSync(dir)) return null;
   const files = fs.readdirSync(dir).filter((f) => !f.startsWith("."));
   if (m.previewFile && files.includes(m.previewFile)) return path.join(dir, m.previewFile);
+  // The first entry of `includes` is usually the main file ("Name.xlsx — what it is").
+  const first = m.includes[0]?.match(/[\w().-]+\.(xlsx|pdf|docx)/i)?.[0];
+  if (first && files.includes(first)) {
+    const pdfTwin = first.replace(/\.docx$/i, ".pdf"); // a PDF copy renders without LibreOffice
+    return path.join(dir, files.includes(pdfTwin) ? pdfTwin : first);
+  }
   for (const ext of [".xlsx", ".pdf", ".docx"]) {
     const f = files.find((x) => x.toLowerCase().endsWith(ext));
     if (f) return path.join(dir, f);

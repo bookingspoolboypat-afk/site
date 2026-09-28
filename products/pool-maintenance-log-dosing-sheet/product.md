@@ -12,7 +12,7 @@ features:
   - 52-week log that turns any out-of-range reading red and tracks chlorine and acid cost
   - LSI (Langelier) calculator with balanced / corrosive / scaling result and a "where each pH lands" table
   - Filter and equipment schedule that calculates next-due dates and flags overdue items
-  - Printable PDF: 12-week visit log, dosing cheat sheet and route-stop checklist, in chlorine and salt versions
+  - "Printable PDF: 12-week visit log, dosing cheat sheet and route-stop checklist, in chlorine and salt versions"
 includes:
   - "Pool-Maintenance-Log-and-Dosing.xlsx — Pool Profile, Dosing Calculator, LSI Calculator, Weekly Log, Filter & Equipment"
   - "Pool-Service-Log-Printable.pdf — clipboard log sheet, cheat sheet and checklist for chlorine and salt pools (5 pages)"
@@ -26,8 +26,10 @@ faq:
   - q: One file per pool?
     a: Either keep one master and change the Pool Profile per stop, or Save As a copy for each customer so each one keeps its own 52-week log and equipment history.
 keywords: [pool maintenance log, pool chemical dosing calculator, LSI calculator, pool service log sheet, chlorine dosing chart, salt pool log, pool water chemistry spreadsheet]
-order: 5
+order: 8
 active: true
+previewSheet: Dosing Calculator
+
 ---
 This is the sheet a pool tech actually needs at the truck: type the pool's gallons once, and every dose on every visit is sized for that pool. Enter the reading and the target for free chlorine, pH, alkalinity, calcium, stabilizer or salt, and it gives you the answer in fluid ounces, pounds, cups or 40-lb bags, with a one-line note on how to add it. When a parameter can only be lowered by draining, it says so instead of guessing.
 

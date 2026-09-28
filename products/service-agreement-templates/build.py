@@ -107,8 +107,6 @@ def render_docx(path: pathlib.Path, title: str, subtitle: str, blocks: list):
             _add_runs(d.add_paragraph(), "By signing, each party agrees to this Agreement. Electronic signatures and text/email acceptance count as signatures.")
             t = table(d, ["[COMPANY NAME]", "Customer"], SIG_ROWS, [3.25, 3.25]); t.autofit = False
             for i in range(2): t.columns[i].width = Inches(3.25)
-            _add_runs(t.rows[0].cells[0].paragraphs[0], ""); hdr = t.rows[0].cells[0].paragraphs[0]
-            for r in hdr.runs: r.font.highlight_color = 7
         elif kind == "pagebreak":
             d.add_page_break()
         else:

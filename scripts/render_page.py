@@ -20,18 +20,22 @@ def to_pdf(path: pathlib.Path) -> pathlib.Path:
     return pdf
 
 if src.suffix.lower() == ".xlsx":
+    # 1) Let LibreOffice recalculate so every cell has a cached value.
+    subprocess.run(["soffice", "--headless", "--calc", "--convert-to", "xlsx", "--outdir", str(tmp), str(src)],
+                   check=True, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=180)
+    recalced = tmp / src.name
+    # 2) Keep only the sheet we want, as plain values, so the PDF is that one sheet.
     import openpyxl
-    wb = openpyxl.load_workbook(src)
+    wb = openpyxl.load_workbook(recalced, data_only=True)
     names = wb.sheetnames
     target = sheet if sheet in names else (names[1] if len(names) > 1 else names[0])
-    for ws in wb.worksheets:
-        ws.sheet_state = "visible" if ws.title == target else "hidden"
-        if ws.title == target:
-            ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0
-            ws.sheet_properties.pageSetUpPr.fitToPage = True
-            ws.page_setup.orientation = "landscape"
-    wb.active = names.index(target)
-    work = tmp / src.name; wb.save(work)
+    for name in names:
+        if name != target: wb.remove(wb[name])
+    ws = wb[target]
+    if not ws.print_area:
+        ws.page_setup.fitToWidth = 1; ws.page_setup.fitToHeight = 0
+        ws.sheet_properties.pageSetUpPr.fitToPage = True
+    work = tmp / ("preview-" + src.name); wb.save(work)
     pdf = to_pdf(work)
 elif src.suffix.lower() == ".docx":
     pdf = to_pdf(src)

@@ -46,6 +46,7 @@ def rtable(d, headers, rows, widths=None, header=True):
         for i, v in enumerate(row):
             cells[i].text = ""; rich(cells[i].paragraphs[0], str(v))
     if widths:
+        for i, w in enumerate(widths): t.columns[i].width = Inches(w)  # grid widths (LibreOffice)
         for row in t.rows:
             for i, w in enumerate(widths): row.cells[i].width = Inches(w)
     if len(t.rows) <= 10:  # keep short tables on one page

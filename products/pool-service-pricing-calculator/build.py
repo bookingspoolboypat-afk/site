@@ -65,10 +65,25 @@ def text_calc(ws, ref, formula, bold=False):
 
 
 def range_dropdown(ws, cell_range, ref):
-    dv = DataValidation(type="list", formula1=ref, allow_blank=True)
+    """Dropdown fed by a cell range. OOXML stores the reference without a leading '='."""
+    dv = DataValidation(type="list", formula1=ref.lstrip("="), allow_blank=True)
     ws.add_data_validation(dv)
     dv.add(cell_range)
     return dv
+
+
+NOWRAP = Alignment(horizontal="left", vertical="center", wrap_text=False)
+
+
+def fix_start_here(ws):
+    """The shared helper leaves column A too narrow for the legend; widen it and tidy alignment."""
+    set_widths(ws, {"A": 26, "B": 78})
+    for r in range(5, ws.max_row + 1):
+        a, b = ws[f"A{r}"], ws[f"B{r}"]
+        if isinstance(a.value, str) and a.value.endswith(".") and a.value[:-1].isdigit():
+            a.alignment = Alignment(horizontal="right", vertical="top")
+        if b.value is not None and b.font.italic is not True:
+            b.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
 
 
 # ================================================================ workbook ==
@@ -105,6 +120,7 @@ start_here_sheet(
         "price card on Price Builder are meant to live in the truck.",
     ],
 )
+fix_start_here(wb["Start Here"])
 printable(wb["Start Here"], landscape=False)
 
 # --------------------------------------------------------- Business Costs --
@@ -210,6 +226,7 @@ for i, (nm, gal) in enumerate(sizes):
     calc_cell(ws, f"E{r}", f"=D{r}*{PB}$B$7", MONEY)
 note(ws, "F20", "Rename the sizes or change the gallons here; Price Builder follows.")
 note(ws, "F21", "Scale factor = gallons ÷ reference pool. Dosing is roughly proportional to volume.")
+ws.merge_cells("C6:I6"); ws.merge_cells("F20:I20"); ws.merge_cells("F21:I21")
 
 header_row(ws, 26, ["Cost per visit by chemical and pool size", "", "", "", ""])
 for j, col in enumerate("BCDE"):

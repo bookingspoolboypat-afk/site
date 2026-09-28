@@ -24,8 +24,10 @@ faq:
   - q: Does it need macros or add-ins?
     a: No. Plain formulas only, so it opens without security warnings in Excel, Google Sheets, Numbers and LibreOffice.
 keywords: [job costing spreadsheet, job profit tracker, service business profit margin, job costing template, profit per job, home service bookkeeping, pool service profit, landscaping job costing, cleaning business profit tracker, pressure washing job costing, pest control profit per job]
-order: 4
+order: 5
 active: true
+previewSheet: Monthly Dashboard
+
 ---
 Revenue tells you how busy you were. This tracker tells you which of that work was worth doing. Every job gets one row: date, customer, job type, tech, the price you quoted, hours, materials, subcontract and other costs, and a status. The sheet fills in labor cost from that tech's loaded hourly rate, adds an overhead charge for every hour, and gives you total cost, gross profit and margin on the spot. Under 30% margin turns red; over 50% turns green.
 

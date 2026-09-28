@@ -6,11 +6,11 @@ category: pricing
 formats: [Word, PDF, Excel, Google Sheets]
 industries: [pool, landscaping, cleaning, pressure-washing, pest-control]
 features:
-  - Five templates: annual adjustment, cost-driven increase, long-time customer on a legacy rate, underpriced account brought to market rate with a reduced-scope option, and a text-message version
-  - Rollout guide: timing, 30-day notice, why you shouldn't over-explain, batching by route, and scripts for the three objections you'll actually hear
-  - Rate Review Calculator: up to 200 accounts with profit per month, margin and revenue per hour (drive time included), flagged against your targets
+  - "Five templates: annual adjustment, cost-driven increase, long-time customer on a legacy rate, underpriced account brought to market rate with a reduced-scope option, and a text-message version"
+  - "Rollout guide: timing, 30-day notice, why you shouldn't over-explain, batching by route, and scripts for the three objections you'll actually hear"
+  - "Rate Review Calculator: up to 200 accounts with profit per month, margin and revenue per hour (drive time included), flagged against your targets"
   - Suggested new rate per flagged account, rounded up to the nearest $5, with the increase in dollars and percent
-  - Summary tab: accounts flagged, monthly and annual uplift if everyone accepts, what-if churn input, break-even churn, and a rollout tracker driven by a Status column
+  - "Summary tab: accounts flagged, monthly and annual uplift if everyone accepts, what-if churn input, break-even churn, and a rollout tracker driven by a Status column"
   - One-page phone, text and in-person conversation scripts for the truck
 includes:
   - "Price-Increase-Letters.docx / .pdf — five templates plus the rollout guide"

@@ -79,10 +79,25 @@ def text_calc(ws, ref, formula, bold=False):
 
 
 def range_dropdown(ws, cell_range, ref):
-    dv = DataValidation(type="list", formula1=ref, allow_blank=True)
+    """Dropdown fed by a cell range. OOXML stores the reference without a leading '='."""
+    dv = DataValidation(type="list", formula1=ref.lstrip("="), allow_blank=True)
     ws.add_data_validation(dv)
     dv.add(cell_range)
     return dv
+
+
+NOWRAP = Alignment(horizontal="left", vertical="center", wrap_text=False)
+
+
+def fix_start_here(ws):
+    """The shared helper leaves column A too narrow for the legend; widen it and tidy alignment."""
+    set_widths(ws, {"A": 26, "B": 78})
+    for r in range(5, ws.max_row + 1):
+        a, b = ws[f"A{r}"], ws[f"B{r}"]
+        if isinstance(a.value, str) and a.value.endswith(".") and a.value[:-1].isdigit():
+            a.alignment = Alignment(horizontal="right", vertical="top")
+        if b.value is not None and b.font.italic is not True:
+            b.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
 
 
 def margin_colors(ws, rng, first_row, col):
@@ -124,6 +139,7 @@ start_here_sheet(
         "tracker strips the tax before calculating profit.",
     ],
 )
+fix_start_here(wb["Start Here"])
 printable(wb["Start Here"], landscape=False)
 
 # --------------------------------------------------------------- Settings --
@@ -183,14 +199,22 @@ for i, s_ in enumerate(statuses):
     c = ws.cell(row=STAT_FIRST + i, column=9, value=s_); c.font = F_BODY; c.border = BORDER; c.fill = FILL_CALC
 note(ws, f"I{STAT_LAST+1}", "Quoted and Cancelled are excluded from reports.")
 
+for r in range(7, 18):
+    if ws[f"C{r}"].value:
+        ws.merge_cells(start_row=r, start_column=3, end_row=r, end_column=4)
+ws[f"I{STAT_LAST+1}"].alignment = NOWRAP
+ws[f"A{TECH_LAST+1}"].alignment = NOWRAP
+ws[f"F{TYPE_LAST+1}"].alignment = NOWRAP
 set_widths(ws, {"A": 40, "B": 16, "C": 18, "D": 34, "E": 3, "F": 30, "G": 18, "H": 3, "I": 14})
 printable(ws, landscape=True)
+ws.page_setup.fitToHeight = 1
 
 # --------------------------------------------------------------- Jobs Log --
 ws = wb.create_sheet("Jobs Log")
 title_block(ws, "Jobs Log", "One row per job. Blue = type, grey = calculated. Rows 6–305 are ready to use.", 20)
-legend(ws, 3)
-note(ws, "D3", "Quoted price is the row key: a row with no price is ignored by the reports.")
+legend(ws, 3, 2)
+note(ws, "A4", "Quoted price is the row key: a row with no price is ignored by the reports. Quoted and Cancelled jobs are left out of the dashboards.")
+ws["A4"].alignment = NOWRAP
 HEAD = ["Date", "Customer", "Job type", "Tech", "Quoted price", "Net revenue", "Hours", "Labor cost", "Overhead",
         "Materials", "Subcontract", "Other", "Total cost", "Gross profit", "Margin %", "Status", "Notes",
         "Month", "Suggested price", "Over / (under) suggested"]
@@ -252,7 +276,7 @@ title_block(ws, "Monthly Dashboard", "Revenue, cost, profit and margin by month 
 label(ws, "A4", "Dashboard year", True)
 input_cell(ws, "B4", 2026, '0')
 note(ws, "C4", "Quoted and Cancelled jobs are excluded. Change the year to look back.")
-legend(ws, 5, 6)
+legend(ws, 3)
 
 header_row(ws, 6, ["Month", "Jobs", "Revenue", "Total cost", "Gross profit", "Margin %", "Avg ticket", "Labor hours", "Profit per labor hour"])
 for m in range(1, 13):
@@ -262,16 +286,16 @@ for m in range(1, 13):
     calc_cell(ws, f"C{r}", f'=SUMIFS({col_ref("F")},{col_ref("R")},$A{r},{STATUS_CRIT})', MONEY)
     calc_cell(ws, f"D{r}", f'=SUMIFS({col_ref("M")},{col_ref("R")},$A{r},{STATUS_CRIT})', MONEY)
     calc_cell(ws, f"E{r}", f'=SUMIFS({col_ref("N")},{col_ref("R")},$A{r},{STATUS_CRIT})', MONEY)
-    calc_cell(ws, f"F{r}", f"=IF(C{r}=0,0,E{r}/C{r})", PCT)
-    calc_cell(ws, f"G{r}", f"=IF(B{r}=0,0,C{r}/B{r})", MONEY)
+    calc_cell(ws, f"F{r}", f'=IF(C{r}=0,"",E{r}/C{r})', PCT)
+    calc_cell(ws, f"G{r}", f'=IF(B{r}=0,"",C{r}/B{r})', MONEY)
     calc_cell(ws, f"H{r}", f'=SUMIFS({col_ref("G")},{col_ref("R")},$A{r},{STATUS_CRIT})', HRS)
-    calc_cell(ws, f"I{r}", f"=IF(H{r}=0,0,E{r}/H{r})", MONEY)
+    calc_cell(ws, f"I{r}", f'=IF(H{r}=0,"",E{r}/H{r})', MONEY)
 label(ws, "A19", "Year total", True)
 for col, fmt in (("B", INT), ("C", MONEY), ("D", MONEY), ("E", MONEY), ("H", HRS)):
     calc_cell(ws, f"{col}19", f"=SUM({col}7:{col}18)", fmt, True)
-calc_cell(ws, "F19", "=IF(C19=0,0,E19/C19)", PCT, True)
-calc_cell(ws, "G19", "=IF(B19=0,0,C19/B19)", MONEY, True)
-calc_cell(ws, "I19", "=IF(H19=0,0,E19/H19)", MONEY, True)
+calc_cell(ws, "F19", '=IF(C19=0,"",E19/C19)', PCT, True)
+calc_cell(ws, "G19", '=IF(B19=0,"",C19/B19)', MONEY, True)
+calc_cell(ws, "I19", '=IF(H19=0,"",E19/H19)', MONEY, True)
 margin_colors(ws, "F7:F19", 7, "F")
 
 Y = "$B$4"
@@ -301,7 +325,7 @@ for i in range(STAT_FIRST, STAT_LAST + 1):
     calc_cell(ws, f"B{r}", f'=COUNTIFS({col_ref("P")},$A{r},{year_crit(Y)})', INT)
     calc_cell(ws, f"C{r}", f'=SUMIFS({col_ref("E")},{col_ref("P")},$A{r},{year_crit(Y)})', MONEY)
 
-set_widths(ws, {"A": 34, "B": 14, "C": 14, "D": 14, "E": 14, "F": 11, "G": 12, "H": 12, "I": 18})
+set_widths(ws, {"A": 34, "B": 20, "C": 14, "D": 14, "E": 14, "F": 11, "G": 12, "H": 12, "I": 18})
 for r in range(22, 36):
     if ws[f"C{r}"].value:
         ws.merge_cells(start_row=r, start_column=3, end_row=r, end_column=9)
@@ -313,10 +337,10 @@ ws = wb.create_sheet("Job Type Analysis")
 title_block(ws, "Job Type Analysis", "Which work makes money and which does not", 11)
 label(ws, "A4", "Year (set on Monthly Dashboard)", True)
 calc_cell(ws, "B4", f"={MD}B4", '0')
-legend(ws, 4, 4)
+legend(ws, 3)
 
 header_row(ws, 6, ["Job type", "Industry", "Jobs", "Revenue", "Total cost", "Total profit", "Avg margin",
-                   "Avg ticket", "Labor hours", "Profit per hour", "Margin (ranking helper)"])
+                   "Avg ticket", "Labor hours", "Profit per hour", "Ranking helper"])
 Y = "$B$4"
 for i in range(TYPE_FIRST, TYPE_LAST + 1):
     r = 7 + i - TYPE_FIRST
@@ -326,10 +350,10 @@ for i in range(TYPE_FIRST, TYPE_LAST + 1):
     calc_cell(ws, f"D{r}", f'=IF($A{r}="","",SUMIFS({col_ref("F")},{col_ref("C")},$A{r},{STATUS_CRIT},{year_crit(Y)}))', MONEY)
     calc_cell(ws, f"E{r}", f'=IF($A{r}="","",SUMIFS({col_ref("M")},{col_ref("C")},$A{r},{STATUS_CRIT},{year_crit(Y)}))', MONEY)
     calc_cell(ws, f"F{r}", f'=IF($A{r}="","",SUMIFS({col_ref("N")},{col_ref("C")},$A{r},{STATUS_CRIT},{year_crit(Y)}))', MONEY)
-    calc_cell(ws, f"G{r}", f'=IF($A{r}="","",IF(D{r}=0,0,F{r}/D{r}))', PCT, True)
-    calc_cell(ws, f"H{r}", f'=IF($A{r}="","",IF(C{r}=0,0,D{r}/C{r}))', MONEY)
+    calc_cell(ws, f"G{r}", f'=IF(OR($A{r}="",C{r}=0),"",IF(D{r}=0,0,F{r}/D{r}))', PCT, True)
+    calc_cell(ws, f"H{r}", f'=IF(OR($A{r}="",C{r}=0),"",D{r}/C{r})', MONEY)
     calc_cell(ws, f"I{r}", f'=IF($A{r}="","",SUMIFS({col_ref("G")},{col_ref("C")},$A{r},{STATUS_CRIT},{year_crit(Y)}))', HRS)
-    calc_cell(ws, f"J{r}", f'=IF($A{r}="","",IF(I{r}=0,0,F{r}/I{r}))', MONEY)
+    calc_cell(ws, f"J{r}", f'=IF(OR($A{r}="",C{r}=0),"",IF(I{r}=0,0,F{r}/I{r}))', MONEY)
     calc_cell(ws, f"K{r}", f'=IF(OR($A{r}="",C{r}=0),"",G{r})', PCT)
 JT_LAST = 7 + TYPE_LAST - TYPE_FIRST  # 36
 T = JT_LAST + 1
@@ -342,7 +366,7 @@ calc_cell(ws, f"J{T}", f"=IF(I{T}=0,0,F{T}/I{T})", MONEY, True)
 margin_colors(ws, f"G7:G{T}", 7, "G")
 note(ws, f"A{T+2}", "Avg margin is profit ÷ revenue for the type (weighted, not a simple average of job margins). The ranking helper feeds best/worst on the dashboard.")
 
-set_widths(ws, {"A": 30, "B": 16, "C": 8, "D": 13, "E": 13, "F": 13, "G": 11, "H": 12, "I": 11, "J": 13, "K": 14})
+set_widths(ws, {"A": 30, "B": 16, "C": 8, "D": 13, "E": 13, "F": 13, "G": 11, "H": 12, "I": 11, "J": 13, "K": 16})
 ws.freeze_panes = "B7"
 printable(ws, landscape=True, title_rows="6:6")
 
@@ -351,8 +375,9 @@ ws = wb.create_sheet("Techs")
 title_block(ws, "Techs", "Hours, revenue produced and profit per hour by tech", 10)
 label(ws, "A4", "Year (set on Monthly Dashboard)", True)
 calc_cell(ws, "B4", f"={MD}B4", '0')
-legend(ws, 4, 4)
+legend(ws, 3)
 
+ws["A4"].alignment = NOWRAP
 header_row(ws, 6, ["Tech", "Jobs", "Hours", "Revenue produced", "Labor cost", "Total job cost", "Gross profit",
                    "Profit per hour", "Revenue per hour", "Avg margin"])
 for i in range(TECH_FIRST, TECH_LAST + 1):
@@ -364,9 +389,9 @@ for i in range(TECH_FIRST, TECH_LAST + 1):
     calc_cell(ws, f"E{r}", f'=IF($A{r}="","",SUMIFS({col_ref("H")},{col_ref("D")},$A{r},{STATUS_CRIT},{year_crit(Y)}))', MONEY)
     calc_cell(ws, f"F{r}", f'=IF($A{r}="","",SUMIFS({col_ref("M")},{col_ref("D")},$A{r},{STATUS_CRIT},{year_crit(Y)}))', MONEY)
     calc_cell(ws, f"G{r}", f'=IF($A{r}="","",SUMIFS({col_ref("N")},{col_ref("D")},$A{r},{STATUS_CRIT},{year_crit(Y)}))', MONEY)
-    calc_cell(ws, f"H{r}", f'=IF($A{r}="","",IF(C{r}=0,0,G{r}/C{r}))', MONEY, True)
-    calc_cell(ws, f"I{r}", f'=IF($A{r}="","",IF(C{r}=0,0,D{r}/C{r}))', MONEY)
-    calc_cell(ws, f"J{r}", f'=IF($A{r}="","",IF(D{r}=0,0,G{r}/D{r}))', PCT)
+    calc_cell(ws, f"H{r}", f'=IF(OR($A{r}="",C{r}=0),"",G{r}/C{r})', MONEY, True)
+    calc_cell(ws, f"I{r}", f'=IF(OR($A{r}="",C{r}=0),"",D{r}/C{r})', MONEY)
+    calc_cell(ws, f"J{r}", f'=IF(OR($A{r}="",D{r}=0),"",G{r}/D{r})', PCT)
 TL = 7 + TECH_LAST - TECH_FIRST  # 16
 T = TL + 1
 label(ws, f"A{T}", "All techs", True)

@@ -40,7 +40,12 @@ function loadKeywords(): { data: { keywords: Keyword[] } & Record<string, unknow
 function loadProduct(slug: string) {
   const file = path.join(PRODUCTS, slug, "product.md");
   if (!slug || !fs.existsSync(file)) return null;
-  const { data, content } = matter(fs.readFileSync(file, "utf8"));
+  let data: Record<string, unknown>, content: string;
+  try {
+    ({ data, content } = matter(fs.readFileSync(file, "utf8")));
+  } catch {
+    return null;
+  }
   return { slug, name: data.name as string, tagline: data.tagline as string, price: data.price as number, features: (data.features ?? []) as string[], description: content.trim().slice(0, 1200) };
 }
 
@@ -53,7 +58,7 @@ function existingPosts() {
 }
 
 function allProducts() {
-  return fs.readdirSync(PRODUCTS).filter((d) => !d.startsWith("_") && fs.existsSync(path.join(PRODUCTS, d, "product.md"))).map((d) => loadProduct(d)!).filter((p) => p.price > 0);
+  return fs.readdirSync(PRODUCTS).filter((d) => !d.startsWith("_") && fs.existsSync(path.join(PRODUCTS, d, "product.md"))).map((d) => loadProduct(d)).filter((p): p is NonNullable<typeof p> => p !== null && p.price > 0);
 }
 
 const Post = z.object({

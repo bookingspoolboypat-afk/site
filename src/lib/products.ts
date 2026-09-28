@@ -38,7 +38,13 @@ function loadOne(slug: string): Product | null {
   const md = path.join(dir, "product.md");
   if (!fs.existsSync(md)) return null;
   const raw = fs.readFileSync(md, "utf8");
-  const { data, content } = matter(raw);
+  let data: Record<string, unknown>, content: string;
+  try {
+    ({ data, content } = matter(raw));
+  } catch (e) {
+    console.error(`products/${slug}/product.md has invalid frontmatter: ${(e as Error).message.split("\n")[0]}`);
+    return null;
+  }
   const parsed = Frontmatter.safeParse(data);
   if (!parsed.success) {
     console.error(`products/${slug}/product.md is invalid:`, parsed.error.flatten().fieldErrors);

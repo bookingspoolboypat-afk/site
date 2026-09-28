@@ -35,8 +35,9 @@ async function renderShot(m: Meta, tmpDir: string): Promise<Buffer | null> {
 }
 
 async function compose(m: Meta, shot: Buffer | null, L: Layout): Promise<Buffer> {
-  const title = wrap(m.name, Math.floor((L.shotX - L.pad * 1.3) / (L.titleSize * 0.52)), 4);
-  const sub = wrap(m.tagline, Math.floor((L.shotX - L.pad * 1.3) / (L.subSize * 0.5)), 3);
+  const colW = L.shotX - L.pad * 1.6; // text column must stay clear of the screenshot
+  const title = wrap(m.name, Math.floor(colW / (L.titleSize * 0.6)), 4);
+  const sub = wrap(m.tagline, Math.floor(colW / (L.subSize * 0.53)), 3);
   const lineH = L.titleSize * 1.15;
   const titleY = L.pad + L.badge * 2.6;
   const subY = titleY + title.length * lineH + L.subSize * 0.6;
@@ -58,16 +59,20 @@ async function compose(m: Meta, shot: Buffer | null, L: Layout): Promise<Buffer>
   ${title.map((t, i) => `<text x="${L.pad}" y="${titleY + i * lineH + L.titleSize}" font-size="${L.titleSize}" font-weight="800" fill="#fff" font-family="DejaVu Sans, Arial, sans-serif">${esc(t)}</text>`).join("")}
   ${sub.map((t, i) => `<text x="${L.pad}" y="${subY + i * L.subSize * 1.35 + L.subSize}" font-size="${L.subSize}" fill="rgba(255,255,255,0.82)" font-family="DejaVu Sans, Arial, sans-serif">${esc(t)}</text>`).join("")}
   ${badgeSvg}
-  ${m.price > 0 ? `<text x="${L.w - L.pad}" y="${L.h - L.pad}" font-size="${L.badge * 2.4}" font-weight="800" fill="#5ed3c1" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif">$${m.price}</text>` : `<text x="${L.w - L.pad}" y="${L.h - L.pad}" font-size="${L.badge * 2}" font-weight="800" fill="#5ed3c1" text-anchor="end" font-family="DejaVu Sans, Arial, sans-serif">FREE</text>`}
+  <text x="${L.pad}" y="${priceY - L.badge * 5.2}" font-size="${L.badge * 0.95}" fill="rgba(255,255,255,0.7)" font-family="DejaVu Sans, Arial, sans-serif">${m.price > 0 ? "ONE-TIME · INSTANT DOWNLOAD" : "FREE · INSTANT DOWNLOAD"}</text>
+  <text x="${L.pad}" y="${priceY - L.badge * 2.4}" font-size="${L.badge * 2.6}" font-weight="800" fill="#5ed3c1" font-family="DejaVu Sans, Arial, sans-serif">${m.price > 0 ? `$${m.price}` : "FREE"}</text>
 </svg>`;
   let img = sharp(Buffer.from(svg)).png();
   if (shot) {
     const meta = await sharp(shot).metadata();
-    const scale = L.shotW / (meta.width ?? L.shotW);
+    const landscape = (meta.width ?? 0) > (meta.height ?? 0);
+    // A landscape sheet scaled to fit is unreadable; zoom into its top-left instead.
+    const scale = (landscape ? L.shotW * 1.55 : L.shotW) / (meta.width ?? L.shotW);
+    const scaledW = Math.round((meta.width ?? 0) * scale);
     const shotH = Math.round((meta.height ?? 0) * scale);
     const maxH = L.h - L.shotY + Math.round(L.badge * 0.5); // let it run off the bottom slightly
     const rounded = Buffer.from(`<svg width="${L.shotW}" height="${Math.min(shotH, maxH)}"><rect width="${L.shotW}" height="${Math.min(shotH, maxH)}" rx="${L.badge * 0.7}" fill="#fff"/></svg>`);
-    const shotImg = await sharp(shot).resize({ width: L.shotW }).extract({ left: 0, top: 0, width: L.shotW, height: Math.min(shotH, maxH) })
+    const shotImg = await sharp(shot).resize({ width: scaledW }).extract({ left: 0, top: 0, width: L.shotW, height: Math.min(shotH, maxH) })
       .composite([{ input: rounded, blend: "dest-in" }]).png().toBuffer();
     const shadow = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${L.w}" height="${L.h}"><defs><filter id="b"><feGaussianBlur stdDeviation="${L.badge}"/></filter></defs><rect x="${L.shotX}" y="${L.shotY + L.badge}" width="${L.shotW}" height="${Math.min(shotH, maxH)}" rx="${L.badge}" fill="#000" opacity="0.5" filter="url(#b)"/></svg>`);
     img = sharp(await img.toBuffer()).composite([{ input: shadow, top: 0, left: 0 }, { input: shotImg, top: L.shotY, left: L.shotX }]).png();

@@ -26,6 +26,8 @@ faq:
 keywords: [pool service pricing, pool cleaning prices, how much to charge for pool service, pool route profit, pool chemical cost per visit, green to clean price, filter clean price, pool service calculator, pool service price list]
 order: 1
 active: true
+previewSheet: Price Builder
+
 ---
 Most pool routes are priced by looking at what the guy down the street charges. This calculator prices your route from your own numbers: what you pay your tech, payroll burden, what a mile in the truck costs, how many minutes a stop and the drive between stops really take, and the overhead that has to be covered whether the pool is green or not. It turns all of that into a fully-loaded cost per stop, then adds chemicals by pool size.
 

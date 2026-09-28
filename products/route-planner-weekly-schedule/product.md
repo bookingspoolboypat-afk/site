@@ -26,6 +26,8 @@ faq:
 keywords: [route planner, pool route schedule, weekly schedule template, service route spreadsheet, tech scheduling, route density, lawn care route planner, cleaning route schedule]
 order: 4
 active: true
+previewSheet: Weekly Board
+
 ---
 Most small service companies run their routes out of a tech's head and a group text. That works until the second truck, when somebody drives across town twice on a Tuesday and you find out at the end of the month that Thursday barely broke even. This planner puts the whole week on one board so you can see it before it happens.
 

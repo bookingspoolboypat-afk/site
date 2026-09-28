@@ -77,21 +77,29 @@ async function connect(): Promise<Query> {
     const postgres = (await import("postgres")).default;
     const sql = postgres(process.env.DATABASE_URL, { max: 3, prepare: false, idle_timeout: 20 });
     query = async (text, params = []) => (await sql.unsafe(text, params as never[])) as never;
+    await sql.unsafe(SCHEMA); // multi-statement text is fine over the simple protocol
+    return query;
   } else {
     const { PGlite } = await import("@electric-sql/pglite");
     const path = await import("node:path");
+    const fs = await import("node:fs");
     const dir = process.env.PGLITE_DIR ?? path.join(process.cwd(), ".data", "pglite");
+    fs.mkdirSync(dir, { recursive: true });
     const pg = new PGlite(dir);
     await pg.waitReady;
     query = async (text, params = []) => (await pg.query(text, params)).rows as never;
+    await pg.exec(SCHEMA);
+    return query;
   }
-  // PGlite and postgres-js both accept multi-statement text without params.
-  await query(SCHEMA);
-  return query;
 }
 
 export async function db(): Promise<Query> {
-  if (!globalThis.__db) globalThis.__db = connect();
+  if (!globalThis.__db) {
+    globalThis.__db = connect().catch((e) => {
+      globalThis.__db = undefined; // don't cache a failed connection
+      throw e;
+    });
+  }
   return globalThis.__db;
 }
 

@@ -288,7 +288,7 @@ log = [(d(2026, 9, 2), "Q-1031", "Robert Kim", "Driveway / flatwork", 245, 1.4, 
        (d(2026, 9, 19), "Q-1039", "Sam Okoro", "Driveway / flatwork", 175, 0.8, "Won", "", None, "Minimum job"),
        (d(2026, 9, 22), "Q-1040", "Linda Baird", "Roof wash", 1150, 5.0, "Lost", "Went with competitor", None, ""),
        (d(2026, 9, 25), "Q-1041", "Hector Ruiz", "Pool deck / patio", 320, 1.6, "Won", "", None, ""),
-       (d(2026, 9, 28), "Q-1042", "Jennifer Alvarez", "House wash", 0, 0, "Quoted", "", d(2026, 10, 5), "From Quote Builder — update total")]
+       (d(2026, 9, 28), "Q-1042", "Jennifer Alvarez", "House wash", 887, 3.4, "Quoted", "", d(2026, 10, 5), "Driveway + walk + house + pool deck bundle")]
 for n in range(L1, L2 + 1):
     i = n - L1; row = log[i] if i < len(log) else (None,) * 10
     input_cell(ws, f"A{n}", row[0], "mmm d, yyyy"); input_cell(ws, f"B{n}", row[1]); input_cell(ws, f"C{n}", row[2])

@@ -1,0 +1,1261 @@
+▲ Next.js 16.3.6 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.0.2.2:3000
+- Environments: .env.local
+✓ Ready in 321ms
+✓ Running next.config.ts took 27ms
+
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /api/health 503 in 3.3s (next.js: 256ms, application-code: 3.1s)
+[alert:subscribe] cannot insert multiple commands into a prepared statement { email: 'tester@example.com' }
+logEvent failed error: cannot insert multiple commands into a prepared statement
+    at ignore-listed frames {
+  length: 123,
+  severity: 'ERROR',
+  code: '42601',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'postgres.c',
+  line: '1581',
+  routine: 'exec_parse_message',
+  query: '\n' +
+    'CREATE TABLE IF NOT EXISTS orders (\n' +
+    '  id TEXT PRIMARY KEY,\n' +
+    '  email TEXT NOT NULL,\n' +
+    '  product_slug TEXT NOT NULL,\n' +
+    '  product_name TEXT NOT NULL,\n' +
+    '  amount_cents INTEGER NOT NULL DEFAULT 0,\n' +
+    '  tax_cents INTEGER NOT NULL DEFAULT 0,\n' +
+    "  currency TEXT NOT NULL DEFAULT 'usd',\n" +
+    '  country TEXT,\n' +
+    '  payment_intent TEXT,\n' +
+    "  status TEXT NOT NULL DEFAULT 'paid',\n" +
+    '  livemode BOOLEAN NOT NULL DEFAULT FALSE,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n' +
+    '  delivered_at TIMESTAMPTZ\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS orders_email_idx ON orders (LOWER(email));\n' +
+    'CREATE INDEX IF NOT EXISTS orders_created_idx ON orders (created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS subscribers (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  email TEXT NOT NULL UNIQUE,\n' +
+    '  source TEXT,\n' +
+    "  status TEXT NOT NULL DEFAULT 'active',\n" +
+    '  step INTEGER NOT NULL DEFAULT 0,\n' +
+    '  next_send_at TIMESTAMPTZ,\n' +
+    '  token TEXT NOT NULL,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n' +
+    '  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS events (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  level TEXT NOT NULL,\n' +
+    '  source TEXT NOT NULL,\n' +
+    '  message TEXT NOT NULL,\n' +
+    '  detail TEXT,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS events_created_idx ON events (created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS email_log (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  to_email TEXT NOT NULL,\n' +
+    '  kind TEXT NOT NULL,\n' +
+    '  ref TEXT,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS email_log_kind_idx ON email_log (kind, created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS pageviews (\n' +
+    '  day DATE NOT NULL,\n' +
+    '  path TEXT NOT NULL,\n' +
+    '  count INTEGER NOT NULL DEFAULT 0,\n' +
+    '  PRIMARY KEY (day, path)\n' +
+    ');\n',
+  params: [],
+  queryOptions: undefined
+}
+alert email failed error: cannot insert multiple commands into a prepared statement
+    at ignore-listed frames {
+  length: 123,
+  severity: 'ERROR',
+  code: '42601',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'postgres.c',
+  line: '1581',
+  routine: 'exec_parse_message',
+  query: '\n' +
+    'CREATE TABLE IF NOT EXISTS orders (\n' +
+    '  id TEXT PRIMARY KEY,\n' +
+    '  email TEXT NOT NULL,\n' +
+    '  product_slug TEXT NOT NULL,\n' +
+    '  product_name TEXT NOT NULL,\n' +
+    '  amount_cents INTEGER NOT NULL DEFAULT 0,\n' +
+    '  tax_cents INTEGER NOT NULL DEFAULT 0,\n' +
+    "  currency TEXT NOT NULL DEFAULT 'usd',\n" +
+    '  country TEXT,\n' +
+    '  payment_intent TEXT,\n' +
+    "  status TEXT NOT NULL DEFAULT 'paid',\n" +
+    '  livemode BOOLEAN NOT NULL DEFAULT FALSE,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n' +
+    '  delivered_at TIMESTAMPTZ\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS orders_email_idx ON orders (LOWER(email));\n' +
+    'CREATE INDEX IF NOT EXISTS orders_created_idx ON orders (created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS subscribers (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  email TEXT NOT NULL UNIQUE,\n' +
+    '  source TEXT,\n' +
+    "  status TEXT NOT NULL DEFAULT 'active',\n" +
+    '  step INTEGER NOT NULL DEFAULT 0,\n' +
+    '  next_send_at TIMESTAMPTZ,\n' +
+    '  token TEXT NOT NULL,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n' +
+    '  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS events (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  level TEXT NOT NULL,\n' +
+    '  source TEXT NOT NULL,\n' +
+    '  message TEXT NOT NULL,\n' +
+    '  detail TEXT,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS events_created_idx ON events (created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS email_log (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  to_email TEXT NOT NULL,\n' +
+    '  kind TEXT NOT NULL,\n' +
+    '  ref TEXT,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS email_log_kind_idx ON email_log (kind, created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS pageviews (\n' +
+    '  day DATE NOT NULL,\n' +
+    '  path TEXT NOT NULL,\n' +
+    '  count INTEGER NOT NULL DEFAULT 0,\n' +
+    '  PRIMARY KEY (day, path)\n' +
+    ');\n',
+  params: [],
+  queryOptions: undefined
+}
+ POST /api/subscribe 500 in 1212ms (next.js: 63ms, application-code: 1149ms)
+[alert:resend-link] cannot insert multiple commands into a prepared statement { email: 'tester@example.com' }
+logEvent failed error: cannot insert multiple commands into a prepared statement
+    at ignore-listed frames {
+  length: 123,
+  severity: 'ERROR',
+  code: '42601',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'postgres.c',
+  line: '1581',
+  routine: 'exec_parse_message',
+  query: '\n' +
+    'CREATE TABLE IF NOT EXISTS orders (\n' +
+    '  id TEXT PRIMARY KEY,\n' +
+    '  email TEXT NOT NULL,\n' +
+    '  product_slug TEXT NOT NULL,\n' +
+    '  product_name TEXT NOT NULL,\n' +
+    '  amount_cents INTEGER NOT NULL DEFAULT 0,\n' +
+    '  tax_cents INTEGER NOT NULL DEFAULT 0,\n' +
+    "  currency TEXT NOT NULL DEFAULT 'usd',\n" +
+    '  country TEXT,\n' +
+    '  payment_intent TEXT,\n' +
+    "  status TEXT NOT NULL DEFAULT 'paid',\n" +
+    '  livemode BOOLEAN NOT NULL DEFAULT FALSE,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n' +
+    '  delivered_at TIMESTAMPTZ\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS orders_email_idx ON orders (LOWER(email));\n' +
+    'CREATE INDEX IF NOT EXISTS orders_created_idx ON orders (created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS subscribers (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  email TEXT NOT NULL UNIQUE,\n' +
+    '  source TEXT,\n' +
+    "  status TEXT NOT NULL DEFAULT 'active',\n" +
+    '  step INTEGER NOT NULL DEFAULT 0,\n' +
+    '  next_send_at TIMESTAMPTZ,\n' +
+    '  token TEXT NOT NULL,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n' +
+    '  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS events (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  level TEXT NOT NULL,\n' +
+    '  source TEXT NOT NULL,\n' +
+    '  message TEXT NOT NULL,\n' +
+    '  detail TEXT,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS events_created_idx ON events (created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS email_log (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  to_email TEXT NOT NULL,\n' +
+    '  kind TEXT NOT NULL,\n' +
+    '  ref TEXT,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS email_log_kind_idx ON email_log (kind, created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS pageviews (\n' +
+    '  day DATE NOT NULL,\n' +
+    '  path TEXT NOT NULL,\n' +
+    '  count INTEGER NOT NULL DEFAULT 0,\n' +
+    '  PRIMARY KEY (day, path)\n' +
+    ');\n',
+  params: [],
+  queryOptions: undefined
+}
+alert email failed error: cannot insert multiple commands into a prepared statement
+    at ignore-listed frames {
+  length: 123,
+  severity: 'ERROR',
+  code: '42601',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'postgres.c',
+  line: '1581',
+  routine: 'exec_parse_message',
+  query: '\n' +
+    'CREATE TABLE IF NOT EXISTS orders (\n' +
+    '  id TEXT PRIMARY KEY,\n' +
+    '  email TEXT NOT NULL,\n' +
+    '  product_slug TEXT NOT NULL,\n' +
+    '  product_name TEXT NOT NULL,\n' +
+    '  amount_cents INTEGER NOT NULL DEFAULT 0,\n' +
+    '  tax_cents INTEGER NOT NULL DEFAULT 0,\n' +
+    "  currency TEXT NOT NULL DEFAULT 'usd',\n" +
+    '  country TEXT,\n' +
+    '  payment_intent TEXT,\n' +
+    "  status TEXT NOT NULL DEFAULT 'paid',\n" +
+    '  livemode BOOLEAN NOT NULL DEFAULT FALSE,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n' +
+    '  delivered_at TIMESTAMPTZ\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS orders_email_idx ON orders (LOWER(email));\n' +
+    'CREATE INDEX IF NOT EXISTS orders_created_idx ON orders (created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS subscribers (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  email TEXT NOT NULL UNIQUE,\n' +
+    '  source TEXT,\n' +
+    "  status TEXT NOT NULL DEFAULT 'active',\n" +
+    '  step INTEGER NOT NULL DEFAULT 0,\n' +
+    '  next_send_at TIMESTAMPTZ,\n' +
+    '  token TEXT NOT NULL,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n' +
+    '  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS events (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  level TEXT NOT NULL,\n' +
+    '  source TEXT NOT NULL,\n' +
+    '  message TEXT NOT NULL,\n' +
+    '  detail TEXT,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS events_created_idx ON events (created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS email_log (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  to_email TEXT NOT NULL,\n' +
+    '  kind TEXT NOT NULL,\n' +
+    '  ref TEXT,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS email_log_kind_idx ON email_log (kind, created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS pageviews (\n' +
+    '  day DATE NOT NULL,\n' +
+    '  path TEXT NOT NULL,\n' +
+    '  count INTEGER NOT NULL DEFAULT 0,\n' +
+    '  PRIMARY KEY (day, path)\n' +
+    ');\n',
+  params: [],
+  queryOptions: undefined
+}
+ POST /api/resend-link 500 in 1429ms (next.js: 40ms, application-code: 1389ms)
+[alert:cron-sequence] cannot insert multiple commands into a prepared statement 
+logEvent failed error: cannot insert multiple commands into a prepared statement
+    at ignore-listed frames {
+  length: 123,
+  severity: 'ERROR',
+  code: '42601',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'postgres.c',
+  line: '1581',
+  routine: 'exec_parse_message',
+  query: '\n' +
+    'CREATE TABLE IF NOT EXISTS orders (\n' +
+    '  id TEXT PRIMARY KEY,\n' +
+    '  email TEXT NOT NULL,\n' +
+    '  product_slug TEXT NOT NULL,\n' +
+    '  product_name TEXT NOT NULL,\n' +
+    '  amount_cents INTEGER NOT NULL DEFAULT 0,\n' +
+    '  tax_cents INTEGER NOT NULL DEFAULT 0,\n' +
+    "  currency TEXT NOT NULL DEFAULT 'usd',\n" +
+    '  country TEXT,\n' +
+    '  payment_intent TEXT,\n' +
+    "  status TEXT NOT NULL DEFAULT 'paid',\n" +
+    '  livemode BOOLEAN NOT NULL DEFAULT FALSE,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n' +
+    '  delivered_at TIMESTAMPTZ\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS orders_email_idx ON orders (LOWER(email));\n' +
+    'CREATE INDEX IF NOT EXISTS orders_created_idx ON orders (created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS subscribers (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  email TEXT NOT NULL UNIQUE,\n' +
+    '  source TEXT,\n' +
+    "  status TEXT NOT NULL DEFAULT 'active',\n" +
+    '  step INTEGER NOT NULL DEFAULT 0,\n' +
+    '  next_send_at TIMESTAMPTZ,\n' +
+    '  token TEXT NOT NULL,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n' +
+    '  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS events (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  level TEXT NOT NULL,\n' +
+    '  source TEXT NOT NULL,\n' +
+    '  message TEXT NOT NULL,\n' +
+    '  detail TEXT,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS events_created_idx ON events (created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS email_log (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  to_email TEXT NOT NULL,\n' +
+    '  kind TEXT NOT NULL,\n' +
+    '  ref TEXT,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS email_log_kind_idx ON email_log (kind, created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS pageviews (\n' +
+    '  day DATE NOT NULL,\n' +
+    '  path TEXT NOT NULL,\n' +
+    '  count INTEGER NOT NULL DEFAULT 0,\n' +
+    '  PRIMARY KEY (day, path)\n' +
+    ');\n',
+  params: [],
+  queryOptions: undefined
+}
+alert email failed error: cannot insert multiple commands into a prepared statement
+    at ignore-listed frames {
+  length: 123,
+  severity: 'ERROR',
+  code: '42601',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'postgres.c',
+  line: '1581',
+  routine: 'exec_parse_message',
+  query: '\n' +
+    'CREATE TABLE IF NOT EXISTS orders (\n' +
+    '  id TEXT PRIMARY KEY,\n' +
+    '  email TEXT NOT NULL,\n' +
+    '  product_slug TEXT NOT NULL,\n' +
+    '  product_name TEXT NOT NULL,\n' +
+    '  amount_cents INTEGER NOT NULL DEFAULT 0,\n' +
+    '  tax_cents INTEGER NOT NULL DEFAULT 0,\n' +
+    "  currency TEXT NOT NULL DEFAULT 'usd',\n" +
+    '  country TEXT,\n' +
+    '  payment_intent TEXT,\n' +
+    "  status TEXT NOT NULL DEFAULT 'paid',\n" +
+    '  livemode BOOLEAN NOT NULL DEFAULT FALSE,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n' +
+    '  delivered_at TIMESTAMPTZ\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS orders_email_idx ON orders (LOWER(email));\n' +
+    'CREATE INDEX IF NOT EXISTS orders_created_idx ON orders (created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS subscribers (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  email TEXT NOT NULL UNIQUE,\n' +
+    '  source TEXT,\n' +
+    "  status TEXT NOT NULL DEFAULT 'active',\n" +
+    '  step INTEGER NOT NULL DEFAULT 0,\n' +
+    '  next_send_at TIMESTAMPTZ,\n' +
+    '  token TEXT NOT NULL,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n' +
+    '  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS events (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  level TEXT NOT NULL,\n' +
+    '  source TEXT NOT NULL,\n' +
+    '  message TEXT NOT NULL,\n' +
+    '  detail TEXT,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS events_created_idx ON events (created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS email_log (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  to_email TEXT NOT NULL,\n' +
+    '  kind TEXT NOT NULL,\n' +
+    '  ref TEXT,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS email_log_kind_idx ON email_log (kind, created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS pageviews (\n' +
+    '  day DATE NOT NULL,\n' +
+    '  path TEXT NOT NULL,\n' +
+    '  count INTEGER NOT NULL DEFAULT 0,\n' +
+    '  PRIMARY KEY (day, path)\n' +
+    ');\n',
+  params: [],
+  queryOptions: undefined
+}
+ GET /api/cron/sequence 500 in 1730ms (next.js: 56ms, application-code: 1674ms)
+[alert:cron-weekly-report] cannot insert multiple commands into a prepared statement 
+logEvent failed error: cannot insert multiple commands into a prepared statement
+    at ignore-listed frames {
+  length: 123,
+  severity: 'ERROR',
+  code: '42601',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'postgres.c',
+  line: '1581',
+  routine: 'exec_parse_message',
+  query: '\n' +
+    'CREATE TABLE IF NOT EXISTS orders (\n' +
+    '  id TEXT PRIMARY KEY,\n' +
+    '  email TEXT NOT NULL,\n' +
+    '  product_slug TEXT NOT NULL,\n' +
+    '  product_name TEXT NOT NULL,\n' +
+    '  amount_cents INTEGER NOT NULL DEFAULT 0,\n' +
+    '  tax_cents INTEGER NOT NULL DEFAULT 0,\n' +
+    "  currency TEXT NOT NULL DEFAULT 'usd',\n" +
+    '  country TEXT,\n' +
+    '  payment_intent TEXT,\n' +
+    "  status TEXT NOT NULL DEFAULT 'paid',\n" +
+    '  livemode BOOLEAN NOT NULL DEFAULT FALSE,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n' +
+    '  delivered_at TIMESTAMPTZ\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS orders_email_idx ON orders (LOWER(email));\n' +
+    'CREATE INDEX IF NOT EXISTS orders_created_idx ON orders (created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS subscribers (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  email TEXT NOT NULL UNIQUE,\n' +
+    '  source TEXT,\n' +
+    "  status TEXT NOT NULL DEFAULT 'active',\n" +
+    '  step INTEGER NOT NULL DEFAULT 0,\n' +
+    '  next_send_at TIMESTAMPTZ,\n' +
+    '  token TEXT NOT NULL,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n' +
+    '  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS events (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  level TEXT NOT NULL,\n' +
+    '  source TEXT NOT NULL,\n' +
+    '  message TEXT NOT NULL,\n' +
+    '  detail TEXT,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS events_created_idx ON events (created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS email_log (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  to_email TEXT NOT NULL,\n' +
+    '  kind TEXT NOT NULL,\n' +
+    '  ref TEXT,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS email_log_kind_idx ON email_log (kind, created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS pageviews (\n' +
+    '  day DATE NOT NULL,\n' +
+    '  path TEXT NOT NULL,\n' +
+    '  count INTEGER NOT NULL DEFAULT 0,\n' +
+    '  PRIMARY KEY (day, path)\n' +
+    ');\n',
+  params: [],
+  queryOptions: undefined
+}
+alert email failed error: cannot insert multiple commands into a prepared statement
+    at ignore-listed frames {
+  length: 123,
+  severity: 'ERROR',
+  code: '42601',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'postgres.c',
+  line: '1581',
+  routine: 'exec_parse_message',
+  query: '\n' +
+    'CREATE TABLE IF NOT EXISTS orders (\n' +
+    '  id TEXT PRIMARY KEY,\n' +
+    '  email TEXT NOT NULL,\n' +
+    '  product_slug TEXT NOT NULL,\n' +
+    '  product_name TEXT NOT NULL,\n' +
+    '  amount_cents INTEGER NOT NULL DEFAULT 0,\n' +
+    '  tax_cents INTEGER NOT NULL DEFAULT 0,\n' +
+    "  currency TEXT NOT NULL DEFAULT 'usd',\n" +
+    '  country TEXT,\n' +
+    '  payment_intent TEXT,\n' +
+    "  status TEXT NOT NULL DEFAULT 'paid',\n" +
+    '  livemode BOOLEAN NOT NULL DEFAULT FALSE,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n' +
+    '  delivered_at TIMESTAMPTZ\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS orders_email_idx ON orders (LOWER(email));\n' +
+    'CREATE INDEX IF NOT EXISTS orders_created_idx ON orders (created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS subscribers (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  email TEXT NOT NULL UNIQUE,\n' +
+    '  source TEXT,\n' +
+    "  status TEXT NOT NULL DEFAULT 'active',\n" +
+    '  step INTEGER NOT NULL DEFAULT 0,\n' +
+    '  next_send_at TIMESTAMPTZ,\n' +
+    '  token TEXT NOT NULL,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),\n' +
+    '  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS events (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  level TEXT NOT NULL,\n' +
+    '  source TEXT NOT NULL,\n' +
+    '  message TEXT NOT NULL,\n' +
+    '  detail TEXT,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS events_created_idx ON events (created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS email_log (\n' +
+    '  id SERIAL PRIMARY KEY,\n' +
+    '  to_email TEXT NOT NULL,\n' +
+    '  kind TEXT NOT NULL,\n' +
+    '  ref TEXT,\n' +
+    '  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n' +
+    ');\n' +
+    'CREATE INDEX IF NOT EXISTS email_log_kind_idx ON email_log (kind, created_at);\n' +
+    '\n' +
+    'CREATE TABLE IF NOT EXISTS pageviews (\n' +
+    '  day DATE NOT NULL,\n' +
+    '  path TEXT NOT NULL,\n' +
+    '  count INTEGER NOT NULL DEFAULT 0,\n' +
+    '  PRIMARY KEY (day, path)\n' +
+    ');\n',
+  params: [],
+  queryOptions: undefined
+}
+ GET /api/cron/weekly-report 500 in 1786ms (next.js: 54ms, application-code: 1733ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /api/health 200 in 405ms (next.js: 9ms, application-code: 396ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+[alert:subscribe] No free product (frontmatter free: true) exists { email: 'tester@example.com' }
+[outbox] alert → shortytheforkie@yahoo.com: [Route Ready] subscribe failed: No free product (frontmatter free: true) exists  (.data/outbox/1790606660806-alert.html)
+ POST /api/subscribe 500 in 37ms (next.js: 7ms, application-code: 30ms)
+ POST /api/resend-link 200 in 14ms (next.js: 5ms, application-code: 9ms)
+ GET /api/cron/sequence 200 in 11ms (next.js: 5ms, application-code: 6ms)
+[outbox] weekly-report → shortytheforkie@yahoo.com: Route Ready weekly: 0 sales, $0.00, 0 views  (.data/outbox/1790606660902-weekly-report.html)
+ GET /api/cron/weekly-report 200 in 48ms (next.js: 5ms, application-code: 43ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /api/download/eyJlIjoidGVzdGVyQGV4YW1wbGUuY29tIiwicCI6ImN1c3RvbWVyLW9uYm9hcmRpbmctd2VsY29tZS1raXQiLCJvIjoidGVzdDEiLCJleHAiOjE3OTA2MDcyNzJ9.l_bCrwTNEqq2oaOrUfQPJZHXyE7cFKAd9tKhDQTP-tE 200 in 1112ms (next.js: 977ms, application-code: 135ms)
+ GET /api/download/bad.token 410 in 30ms (next.js: 26ms, application-code: 4ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /products/customer-onboarding-welcome-kit/preview.png 200 in 1063ms (next.js: 844ms, application-code: 219ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /products/customer-onboarding-welcome-kit/opengraph-image 200 in 870ms (next.js: 805ms, application-code: 65ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /products/customer-onboarding-welcome-kit 200 in 1427ms (next.js: 543ms, generate-params: 528ms, application-code: 356ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /sitemap.xml 200 in 150ms (next.js: 139ms, application-code: 11ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md has invalid frontmatter: bad indentation of a sequence entry at line 12, column 20:
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET / 200 in 125ms (next.js: 28ms, application-code: 97ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md has invalid frontmatter: bad indentation of a sequence entry at line 12, column 20:
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /products/customer-onboarding-welcome-kit/preview.png 200 in 131ms (next.js: 122ms, application-code: 9ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /products/pool-service-pricing-calculator/preview.png 200 in 277ms (next.js: 27ms, application-code: 250ms)
+ GET /products/job-costing-profit-tracker/preview.png 200 in 307ms (next.js: 131ms, application-code: 175ms)
+ GET /products/route-planner-weekly-schedule/preview.png 200 in 307ms (next.js: 177ms, application-code: 129ms)
+ GET /products/service-agreement-templates/preview.png 200 in 356ms (next.js: 222ms, application-code: 134ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /products/pool-service-pricing-calculator/preview.png 200 in 275ms (next.js: 18ms, application-code: 257ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /products/route-planner-weekly-schedule/preview.png 200 in 300ms (next.js: 3ms, application-code: 297ms)
+ GET /products/job-costing-profit-tracker/preview.png 200 in 375ms (next.js: 54ms, application-code: 321ms)
+ GET /products/service-agreement-templates/preview.png 200 in 378ms (next.js: 169ms, application-code: 210ms)
+ GET /icon?239de2734fbc140a 200 in 516ms (next.js: 474ms, application-code: 42ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /products/customer-onboarding-welcome-kit 200 in 142ms (next.js: 6ms, generate-params: 28ms, application-code: 108ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /products/pool-service-pricing-calculator/preview.png 200 in 162ms (next.js: 32ms, application-code: 131ms)
+ GET /products/route-planner-weekly-schedule/preview.png 200 in 209ms (next.js: 122ms, application-code: 87ms)
+ GET /products/job-costing-profit-tracker/preview.png 200 in 261ms (next.js: 85ms, application-code: 176ms)
+ GET /icon?239de2734fbc140a 200 in 26ms (next.js: 7ms, application-code: 20ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md has invalid frontmatter: bad indentation of a sequence entry at line 12, column 20:
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /blog/how-to-price-pool-cleaning-service 200 in 609ms (next.js: 21ms, generate-params: 519ms, application-code: 69ms)
+ GET /icon?239de2734fbc140a 200 in 12ms (next.js: 1.9ms, application-code: 10ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET / 200 in 64ms (next.js: 3ms, application-code: 61ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /products/customer-onboarding-welcome-kit/preview.png 200 in 20ms (next.js: 6ms, application-code: 15ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /products/pool-service-pricing-calculator/preview.png 200 in 106ms (next.js: 25ms, application-code: 81ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /products/job-costing-profit-tracker/preview.png 200 in 104ms (next.js: 22ms, application-code: 83ms)
+ GET /products/service-agreement-templates/preview.png 200 in 79ms (next.js: 5ms, application-code: 73ms)
+ GET /products/route-planner-weekly-schedule/preview.png 200 in 112ms (next.js: 35ms, application-code: 77ms)
+ GET /icon?239de2734fbc140a 200 in 11ms (next.js: 2ms, application-code: 9ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /products/pool-service-pricing-calculator/preview.png 200 in 110ms (next.js: 5ms, application-code: 105ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /products/job-costing-profit-tracker/preview.png 200 in 148ms (next.js: 12ms, application-code: 136ms)
+ GET /products/route-planner-weekly-schedule/preview.png 200 in 144ms (next.js: 4ms, application-code: 141ms)
+ GET /products/service-agreement-templates/preview.png 200 in 156ms (next.js: 70ms, application-code: 85ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /products/customer-onboarding-welcome-kit 200 in 138ms (next.js: 5ms, generate-params: 26ms, application-code: 106ms)
+ GET /icon?239de2734fbc140a 200 in 12ms (next.js: 2ms, application-code: 10ms)
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md has invalid frontmatter: bad indentation of a sequence entry at line 12, column 20:
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+products/pool-maintenance-log-dosing-sheet/product.md is invalid: { features: [ 'Invalid input: expected string, received object' ] }
+products/pressure-washing-quote-calculator/product.md is invalid: {
+  name: [ 'Invalid input: expected string, received undefined' ],
+  tagline: [ 'Invalid input: expected string, received undefined' ],
+  price: [ 'Invalid input: expected number, received undefined' ],
+  category: [ 'Invalid input: expected string, received undefined' ]
+}
+products/price-increase-letter-rate-review-kit/product.md is invalid: {
+  features: [
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object',
+    'Invalid input: expected string, received object'
+  ]
+}
+ GET /blog/how-to-price-pool-cleaning-service 200 in 87ms (next.js: 2ms, generate-params: 23ms, application-code: 62ms)
+ GET /icon?239de2734fbc140a 200 in 15ms (next.js: 2ms, application-code: 12ms)
